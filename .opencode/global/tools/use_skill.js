@@ -1,8 +1,9 @@
 import fs from "fs"
+import os from "os"
 import path from "path"
 import { tool } from "@opencode-ai/plugin"
 
-const CONFIG_DIR = "/home/matheus/.config/opencode"
+const CONFIG_DIR = process.env.OPENCODE_CONFIG_DIR || path.join(os.homedir(), ".config", "opencode")
 const GLOBAL_SKILLS_DIR = path.join(CONFIG_DIR, "skills")
 const SUPERPOWERS_SKILLS_DIR = path.join(CONFIG_DIR, "superpowers", "skills")
 

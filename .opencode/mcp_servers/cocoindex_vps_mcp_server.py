@@ -51,7 +51,7 @@ def _env_int(name: str, default: int, minimum: int, maximum: int) -> int:
 
 
 CONFIG = Config(
-    ssh_target=os.getenv("COCOINDEX_VPS_SSH_TARGET", "root@100.101.254.17"),
+    ssh_target=os.environ["COCOINDEX_VPS_SSH_TARGET"],
     repo_path=os.getenv("COCOINDEX_VPS_REPO_PATH", "/root/smartly.backend_smartly-dev"),
     python_path=os.getenv(
         "COCOINDEX_VPS_PYTHON_PATH",

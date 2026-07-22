@@ -11,9 +11,7 @@ EXTRA_EXCLUDED_PATTERNS = [
 
 def _apply_runtime_overrides() -> None:
     if not os.getenv("COCOINDEX_CODE_ROOT_PATH"):
-        os.environ["COCOINDEX_CODE_ROOT_PATH"] = (
-            "/home/matheus/Documentos/vscode/baseDev/smartly.backend_smartly-dev"
-        )
+        raise RuntimeError("COCOINDEX_CODE_ROOT_PATH must be set")
     if not os.getenv("COCOINDEX_CODE_EMBEDDING_MODEL"):
         os.environ["COCOINDEX_CODE_EMBEDDING_MODEL"] = (
             "openai/text-embedding-3-small"

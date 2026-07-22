@@ -9,6 +9,7 @@ Este repositório existe para servir como **fundação técnica reaproveitável*
 O foco é padronizar:
 
 - governança de agentes e skills;
+- configuração global portável do Codex;
 - configuração portável do OpenCode;
 - execução segura de servidores MCP;
 - validações de integridade (anti-drift) e hardening;
@@ -48,6 +49,19 @@ Inclui:
 - cópia de artefatos globais em `.opencode/global/` para bootstrap em outras máquinas.
 
 O arquivo `opencode.json` na raiz usa apenas placeholders de ambiente (`{env:...}`) e comandos reproduzíveis. Credenciais reais devem ficar fora do Git.
+
+### `.codex/`
+
+Snapshot sanitizado da configuração global ativa do Codex.
+
+Inclui:
+
+- regras globais sem o bootstrap legado do Superpowers;
+- preferências e exemplos de MCP sem tokens ou endpoints privados hardcoded;
+- hooks portáveis baseados em `${HOME}`;
+- inventário de skills, plugins, marketplaces e MCPs ativos.
+
+O inventário pode ser atualizado com `python platform/scripts/build_codex_inventory.py`.
 
 ### `.kilocode/`
 
@@ -136,6 +150,7 @@ Para manter a base saudável ao longo do tempo:
 Este README descreve a branch com pacote de arquitetura contendo:
 
 - `.agent/`
+- `.codex/`
 - `.opencode/`
 - `.kilocode/`
 - `.mcp_servers/`

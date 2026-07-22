@@ -210,7 +210,7 @@ or
 
 ### Q: Can I disable it?
 
-**A:** Yes! Just remove the "INTELLIGENT AGENT ROUTING" section from `GEMINI.md`. But we don't recommend it.
+**A:** Yes! Just remove the "INTELLIGENT AGENT ROUTING" section from `.agent/rules/AGENTS.md`. But we don't recommend it.
 
 ### Q: What if the AI chooses wrong?
 
@@ -222,14 +222,14 @@ or
 
 ### Q: Do I need to memorize agent names?
 
-**A:** No! That's exactly the advantage. You write in natural language and the system chooses automatically. If you want to know which agents exist, check `/home/matheus/Documentos/vscode/baseDev/.agent/ARCHITECTURE.md`.
+**A:** No! That's exactly the advantage. You write in natural language and the system chooses automatically. If you want to know which agents exist, check `${CRAFTING_TABLE_ROOT}/.agent/ARCHITECTURE.md`.
 
 ## 🔍 Debug Mode
 
 If you want to see how the system is making decisions:
 
 ```markdown
-# Temporarily add to GEMINI.md:
+# Temporarily add to AGENTS.md:
 
 ## DEBUG: Intelligent Routing
 
@@ -249,8 +249,8 @@ Show selection reasoning:
 ## 📚 References
 
 - **Full Skill**: `.agent/skills/intelligent-routing/SKILL.md`
-- **Configuration**: `.agent/rules/GEMINI.md` (TIER 0 section)
-- **Available Agents**: `/home/matheus/Documentos/vscode/baseDev/.agent/ARCHITECTURE.md`
+- **Configuration**: `.agent/rules/AGENTS.md` (TIER 0 section)
+- **Available Agents**: `${CRAFTING_TABLE_ROOT}/.agent/ARCHITECTURE.md`
 
 ---
 

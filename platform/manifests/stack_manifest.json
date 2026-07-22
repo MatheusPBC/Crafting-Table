@@ -1,6 +1,6 @@
 {
   "manifestVersion": "1.0.0",
-  "stackVersion": "1.1.0",
+  "stackVersion": "1.2.0",
   "stackName": "portable-cli-stack",
   "description": "Portable CLI environment stack for private repository usage.",
   "precedencePolicy": [
@@ -14,6 +14,12 @@
     "exportIncludesCredentialsByDefault": false
   },
   "components": [
+    {
+      "name": "codex_global_layer",
+      "source": ".codex",
+      "target": ".codex",
+      "required": true
+    },
     {
       "name": "opencode_project_config",
       "source": "opencode.json",
@@ -54,12 +60,6 @@
       "name": "root_agents_doc",
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "required": false
-    },
-    {
-      "name": "root_gemini_doc",
-      "source": "GEMINI.md",
-      "target": "GEMINI.md",
       "required": false
     }
   ]

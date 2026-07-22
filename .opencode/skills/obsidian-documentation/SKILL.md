@@ -1,140 +1,82 @@
 ---
 name: obsidian-documentation
-description: Use when saving, searching, organizing, or updating personal notes, daily logs, project docs, handoffs, decisions, or Second Brain knowledge in the Obsidian Docs vault via MCP.
+description: Guia para usar o servidor MCP do Obsidian e manter a documentação de Engenharia organizada.
 tags: [documentation, obsidian, mcp, knowledge-base]
 ---
 
 # Obsidian Documentation & MCP Skill
 
-Use esta skill sempre que o usuário pedir para salvar contexto, procurar anotações, registrar daily logs, criar handoffs, organizar projetos, promover aprendizados ou manter a vault Obsidian `Docs`.
+Este skill ensina como interagir com o "Segundo Cérebro" de Engenharia usando o servidor MCP do Obsidian.
 
-## 1. Princípio
+## 1. Filosofia: "Knowledge Driven Development"
 
-Não deixe contexto importante apenas no chat. Registre na vault quando tiver valor futuro.
+Não mantenha contexto importante apenas no chat ou na cabeça.
 
-- Se é captura rápida, salve em `01_Inbox/Quick_Capture.md` ou no daily.
-- Se é andamento do dia, salve em `10_Daily/`.
-- Se é execução com resultado, salve em `20_Projects/`.
-- Se é responsabilidade contínua, salve em `30_Areas/`.
-- Se é conhecimento durável, salve em `40_Second_Brain/`.
-- Se é legado ou inativo, mantenha em `80_Archive/`.
+- **Se é uma decisão:** Crie um Checkpoint.
+- **Se é um aprendizado:** Crie uma nota na Knowledge Base.
+- **Se é status:** Atualize o Checkpoint do projeto.
 
 ## 2. Estrutura do Vault
 
-Vault local: `/home/matheus/Documentos/Obsidian Vault/Docs`
-
-Vault na VPS: `/root/obsidian-vault`
-
-MCP no OpenCode: `obsidian-vault`
+O diretório raiz de engenharia é: `Docs/Engenharia/`
 
 ```text
-Docs/
-├── 00_System/           # Dashboard, convenções e reviews
-├── 01_Inbox/            # Captura rápida e notas de IA não processadas
-├── 10_Daily/            # Jornal operacional por data
-├── 20_Projects/         # Projetos ativos com tarefas e decisões
-├── 30_Areas/            # Responsabilidades contínuas
-├── 40_Second_Brain/     # Conhecimento durável por tópicos
-├── 50_Resources/        # Referências e materiais brutos
-├── 80_Archive/          # Legado e inativos
-└── 90_Templates/        # Templates de notas
+Docs/Engenharia/
+├── 00_Dashboard.md          # 🏠 Ponto de partida
+├── 10_Active_Projects/      # 🚀 Projetos ativos (ex: Projeto_Backend)
+│   └── <Project_Name>/
+│       ├── Checkpoints/     # 🛑 Status e dumps de contexto
+│       └── Architecture/    # 📐 Desenhos e decisões
+├── 20_Knowledge_Base/       # 📚 Conhecimento reutilizável (snippets, guias)
+├── 30_Daily_Logs/           # 📅 Notas rápidas do dia
+├── 80_Reference/            # 🗄️ Coisas aleatórias, senhas, rascunhos
+└── 99_Templates/            # 🧩 Templates padrão
 ```
 
-## 3. Ferramentas MCP Disponíveis
+## 3. Como usar as Ferramentas MCP
 
-O servidor `obsidian-vault` expõe ferramentas para:
+### Ler o contexto atual
 
-- `vault_info`: verificar root, remote, branch e status.
-- `git_pull`: atualizar a vault na VPS.
-- `git_status`: ver mudanças pendentes.
-- `git_commit_push`: commitar e enviar mudanças da VPS.
-- `list_directory`: listar pastas e arquivos.
-- `read_note`: ler uma nota por caminho.
-- `write_note`: criar ou sobrescrever nota.
-- `append_note`: adicionar conteúdo a uma nota.
-- `daily_append`: adicionar conteúdo ao daily de hoje.
-- `search_notes`: buscar texto nas notas.
+Para saber o que está acontecendo sem perguntar ao usuário:
+`mcp_obsidian_read_note(path="Docs/Engenharia/00_Dashboard.md")`
 
-Se as tools MCP não estiverem visíveis na sessão atual, use `opencode mcp list` para confirmar conexão e reinicie o OpenCode se a config acabou de mudar.
+### Criar um Checkpoint (Obrigatório ao pausar tarefa)
 
-## 4. Rotas De Decisão
+Ao finalizar ou pausar uma tarefa complexa, crie um checkpoint para não perder o fio da meada.
 
-| Pedido do usuário | Onde registrar |
-|---|---|
-| "salva isso rápido" | `01_Inbox/Quick_Capture.md` |
-| "registra no daily" | `10_Daily/YYYY/MM/YYYY-MM-DD.md` |
-| "o que fizemos hoje" | Daily do dia |
-| "handoff" | Daily ou `90_Templates/Handoff.md` aplicado ao projeto |
-| "decisão" | Projeto atual ou `90_Templates/Decision.md` |
-| "aprendizado" | `40_Second_Brain/<Topico>/` |
-| "referência/link/material" | `50_Resources/` |
-| "nota antiga" | buscar em `80_Archive/Legacy_*` |
+1. **Leia o template**:
+   `mcp_obsidian_read_note(path="Docs/Engenharia/99_Templates/Checkpoint_Template.md")`
 
-## 5. Workflow Padrão
+2. **Escreva a nota**:
+   Use `mcp_obsidian_write_note` com o caminho:
+   `Docs/Engenharia/10_Active_Projects/<Projeto>/Checkpoints/YYYY-MM-DD_Nome_Descritivo.md`
 
-### Início de sessão
+### Pesquisar conhecimento
 
-1. Use `git_pull` para atualizar a VPS.
-2. Leia `00_System/Dashboard.md` quando precisar de visão geral.
-3. Leia o daily atual quando o usuário pedir continuidade do dia.
+Antes de perguntar "como faz X?", pesquise na base:
+`mcp_obsidian_search_notes(query="terraform lambda pattern")`
 
-### Durante a sessão
+## 4. Padrões Obrigatórios
 
-1. Registre capturas imediatas no daily ou inbox.
-2. Para trabalho em projeto, registre tasks, decisões e log em `20_Projects/<Projeto>/`.
-3. Não promova tudo para Second Brain; promova só conhecimento reutilizável.
+1. **Frontmatter**: Todas as notas devem ter tags e status.
 
-### Fim ou pausa
+   ```yaml
+   tags: [checkpoint, python]
+   status: active
+   ```
 
-1. Registre handoff no daily ou projeto.
-2. Liste próximos passos como tarefas markdown.
-3. Use `git_status` e, se houver mudança intencional, `git_commit_push`.
+2. **Links**: Use `[[WikiLinks]]` para conectar notas.
+   - Ex: "Conforme definido em [[Architecture_V2]]..."
+3. **Imagens**: Se gerar diagramas (Mermaid), coloque direto na nota.
+4. **Append (Logs)**: Para logs diários, use o modo `append` do `write_note` para não sobrescrever o dia.
 
-## 6. Padrões De Nota
+## 5. Workflow Típico
 
-### Daily operacional
+1. **Início da Sessão**: Ler `00_Dashboard` e o último checkpoint do projeto.
+2. **Durante**: Consultar `20_Knowledge_Base`.
+3. **Fim da Sessão**: Criar um novo Checkpoint em `10_Active_Projects/.../Checkpoints/`.
 
-Use `90_Templates/Daily.md` como base:
+## 6. Comandos Úteis
 
-```markdown
-## Foco Do Dia
-## Tasks
-## Log
-## Decisoes
-## Bloqueios
-## Handoff
-## Promover Para Segundo Cerebro
-```
-
-### Conhecimento durável
-
-Use `90_Templates/Knowledge.md` e salve por tópico em `40_Second_Brain/`.
-
-### Projetos
-
-Use `90_Templates/Project.md` e crie uma pasta em `20_Projects/<Nome>/`.
-
-## 7. Convenções
-
-- Use frontmatter mínimo: `type`, `status`, `tags`.
-- Use links Obsidian `[[...]]` quando a relação tiver valor futuro.
-- Escreva decisões com contexto, decisão, motivo e consequências.
-- Não apague legado sem pedido explícito; mova para `80_Archive/`.
-- Antes de alterar muitas notas, use `git_status`.
-- Depois de mudanças importantes na VPS, use `git_commit_push`.
-
-## 8. Sincronização
-
-Fluxo normal:
-
-```text
-OpenCode -> MCP na VPS -> /root/obsidian-vault -> GitHub -> vault local
-```
-
-Depois de mudanças na VPS, o usuário deve puxar localmente:
-
-```bash
-git -C "/home/matheus/Documentos/Obsidian Vault/Docs" pull --ff-only
-```
-
-Se houver alterações locais do Obsidian, peça cuidado antes de sobrescrever ou resolver conflitos.
+- **Listar Projetos**: `mcp_obsidian_list_directory(path="Docs/Engenharia/10_Active_Projects")`
+- **Ler Dashboard**: `mcp_obsidian_read_note(path="Docs/Engenharia/00_Dashboard.md")`

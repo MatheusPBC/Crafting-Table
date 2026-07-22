@@ -92,15 +92,15 @@ def validate_manifest(repo_root: Path, manifest_path: Path) -> list[CheckResult]
     credentials_policy = manifest.get("credentialsPolicy", {})
     credentials_ok = (
         isinstance(credentials_policy, dict)
-        and credentials_policy.get("repositoryVisibility") == "private"
-        and credentials_policy.get("versionedCredentials") is True
-        and credentials_policy.get("exportIncludesCredentialsByDefault") is True
+        and credentials_policy.get("repositoryVisibility") == "private-or-public"
+        and credentials_policy.get("versionedCredentials") is False
+        and credentials_policy.get("exportIncludesCredentialsByDefault") is False
     )
     results.append(
         CheckResult(
             name="manifest_credentials_policy",
             passed=credentials_ok,
-            detail="credentialsPolicy must indicate private repo + versioned credentials",
+            detail="credentialsPolicy must forbid versioned and exported credentials",
         )
     )
 

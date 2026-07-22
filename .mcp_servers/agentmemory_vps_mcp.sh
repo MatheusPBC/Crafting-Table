@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VPS_TARGET="${AGENTMEMORY_VPS_SSH_TARGET:-root@100.101.254.17}"
+VPS_TARGET="${AGENTMEMORY_VPS_SSH_TARGET:?AGENTMEMORY_VPS_SSH_TARGET must be set}"
 LOCAL_PORT="${AGENTMEMORY_LOCAL_PORT:-43111}"
 REMOTE_PORT="${AGENTMEMORY_REMOTE_PORT:-3111}"
 SECRET_FILE="${AGENTMEMORY_SECRET_FILE:-$HOME/.agentmemory/agentmemory_secret}"
@@ -16,7 +16,10 @@ if ! curl -fsS "http://127.0.0.1:${LOCAL_PORT}/agentmemory/livez" >/dev/null 2>&
     -f \
     -N \
     -L "127.0.0.1:${LOCAL_PORT}:127.0.0.1:${REMOTE_PORT}" \
+    -o BatchMode=yes \
+    -o ConnectTimeout=10 \
     -o ExitOnForwardFailure=yes \
+    -o NumberOfPasswordPrompts=0 \
     "$VPS_TARGET"
 fi
 

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "credentialsIncluded": false,
+  "preferences": {
+    "model": "gpt-5.6-sol",
+    "modelReasoningEffort": "medium",
+    "personality": "pragmatic",
+    "enabledFeatures": [
+      "hooks",
+      "rmcp_client"
+    ]
+  },
+  "skills": {
+    "vendored": [
+      "2d-games",
+      "3d-games",
+      "api-patterns",
+      "app-builder",
+      "architecture",
+      "aula-md",
+      "bash-linux",
+      "behavioral-modes",
+      "brainstorming",
+      "clean-code",
+      "code-review-checklist",
+      "database-design",
+      "deployment-procedures",
+      "dev-actions-v2",
+      "dev-tutor",
+      "doc",
+      "documentation-templates",
+      "find-skills",
+      "frontend-design",
+      "game-art",
+      "game-audio",
+      "game-design",
+      "game-development",
+      "geo-fundamentals",
+      "get-linked-context",
+      "handoff-protocol",
+      "herdr",
+      "i18n-localization",
+      "imagegen",
+      "intelligent-routing",
+      "lint-and-validate",
+      "manage-nodeterm-canvas",
+      "mcp-builder",
+      "mobile-design",
+      "mobile-games",
+      "multiplayer",
+      "nextjs-best-practices",
+      "nodejs-best-practices",
+      "obsidian-documentation",
+      "openai-docs",
+      "opencode-proxy",
+      "opensre-ops",
+      "parallel-agents",
+      "pc-games",
+      "pdf",
+      "performance-profiling",
+      "plan-writing",
+      "playwright",
+      "plugin-creator",
+      "powershell-windows",
+      "pseudocode-mentor",
+      "python-patterns",
+      "react-patterns",
+      "red-team-tactics",
+      "review-tutor",
+      "scaffold-architect",
+      "screenshot",
+      "seo-fundamentals",
+      "server-management",
+      "skill-creator",
+      "skill-installer",
+      "small-exec",
+      "small-plan",
+      "strong-review",
+      "systematic-debugging",
+      "tailwind-patterns",
+      "tdd-workflow",
+      "teach",
+      "tech-lead-mentor",
+      "templates",
+      "testing-patterns",
+      "tutor-mode",
+      "vr-ar",
+      "vulnerability-scanner",
+      "web-games",
+      "webapp-testing"
+    ],
+    "brokenLegacyCodexLinks": [
+      "code-review",
+      "explain-code",
+      "feature-planning",
+      "generating-commit-messages",
+      "reading-files-safely"
+    ]
+  },
+  "mcpServers": [
+    {
+      "name": "ai-memory",
+      "transport": "http",
+      "enabled": true,
+      "credentialEnvironmentKeys": [
+        "AI_MEMORY_AUTH_TOKEN"
+      ]
+    },
+    {
+      "name": "aws-local",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "clickup",
+      "transport": "http",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "context7",
+      "transport": "http",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "docker-local",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "drw",
+      "transport": "http",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "github",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "mototrilha-vps-cocoindex-ccc",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "mototrilha-vps-rag-v1",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "mysql-local",
+      "transport": "stdio",
+      "enabled": false,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "neovim-control",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": [
+        "NVIM_MCP_SOCKET"
+      ]
+    },
+    {
+      "name": "node_repl",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": [
+        "BROWSER_USE_AVAILABLE_BACKENDS",
+        "BROWSER_USE_CODEX_APP_BUILD_FLAVOR",
+        "BROWSER_USE_CODEX_APP_VERSION",
+        "CODEX_HOME",
+        "NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER",
+        "NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME",
+        "NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS",
+        "NODE_REPL_NODE_MODULE_DIRS",
+        "NODE_REPL_NODE_PATH",
+        "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S",
+        "NODE_REPL_TRUSTED_CODE_PATHS"
+      ]
+    },
+    {
+      "name": "notebooklm",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "obsidian",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "obsidian-vault",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "opensre",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "smartly-vps-cocoindex-ccc",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "smartly-vps-rag-v1",
+      "transport": "stdio",
+      "enabled": true,
+      "credentialEnvironmentKeys": []
+    },
+    {
+      "name": "vercel",
+      "transport": "http",
+      "enabled": false,
+      "credentialEnvironmentKeys": []
+    }
+  ],
+  "marketplaces": [
+    "openai-bundled",
+    "openai-codex"
+  ],
+  "plugins": [
+    "browser@openai-bundled",
+    "codex@openai-codex",
+    "computer-use@openai-bundled",
+    "sites@openai-bundled",
+    "visualize@openai-bundled"
+  ],
+  "excluded": [
+    "auth.json",
+    "history.jsonl",
+    "sessions/",
+    "sqlite/",
+    "cache/",
+    "OAuth state and tokens",
+    "hook trust hashes",
+    "MCP environment values"
+  ]
+}

@@ -1,0 +1,61 @@
+# Exemplo sanitizado. Mescle apenas as seções desejadas em ~/.codex/config.toml.
+model = "gpt-5.6-sol"
+model_reasoning_effort = "medium"
+personality = "pragmatic"
+
+[features]
+hooks = true
+rmcp_client = true
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.clickup]
+url = "https://mcp.clickup.com/mcp"
+
+[mcp_servers.vercel]
+url = "https://mcp.vercel.com"
+enabled = false
+
+[mcp_servers.neovim-control]
+command = "env"
+args = [
+  "-u", "PYTHONHOME",
+  "-u", "PYTHONPATH",
+  "-u", "LD_LIBRARY_PATH",
+  "uv", "run", "__CRAFTING_TABLE_ROOT__/.mcp_servers/nvim_mcp_server.py",
+]
+
+[mcp_servers.neovim-control.env]
+NVIM_MCP_SOCKET = "/tmp/codex-nvim.sock"
+
+[mcp_servers.docker-local]
+command = "env"
+args = [
+  "-u", "PYTHONHOME",
+  "-u", "PYTHONPATH",
+  "-u", "LD_LIBRARY_PATH",
+  "uv", "run", "__CRAFTING_TABLE_ROOT__/.opencode/mcp_servers/docker_mcp_server.py",
+]
+
+[mcp_servers.aws-local]
+command = "env"
+args = [
+  "-u", "PYTHONHOME",
+  "-u", "PYTHONPATH",
+  "-u", "LD_LIBRARY_PATH",
+  "uv", "run", "__CRAFTING_TABLE_ROOT__/.opencode/mcp_servers/aws_mcp_server.py",
+]
+
+[mcp_servers.mysql-local]
+command = "env"
+args = [
+  "-u", "PYTHONHOME",
+  "-u", "PYTHONPATH",
+  "-u", "LD_LIBRARY_PATH",
+  "uv", "run", "__CRAFTING_TABLE_ROOT__/.opencode/mcp_servers/mysql_mcp_server.py",
+]
+enabled = false
+
+# MCPs privados/remotos devem ser adicionados localmente com endpoints, SSH targets
+# e caminhos fornecidos por ambiente. Consulte inventory.json e MCP_CONFIG.md.
