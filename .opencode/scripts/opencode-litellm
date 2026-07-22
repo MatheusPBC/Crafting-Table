@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SSH_TARGET="${LITELLM_ROUTER_SSH_TARGET:-root@100.101.254.17}"
+SSH_TARGET="${LITELLM_ROUTER_SSH_TARGET:?LITELLM_ROUTER_SSH_TARGET must be set}"
 LOCAL_PORT="${LITELLM_ROUTER_LOCAL_PORT:-43112}"
 REMOTE_PORT="${LITELLM_ROUTER_REMOTE_PORT:-4010}"
-SECRET_FILE="${LITELLM_ROUTER_SECRET_FILE:-/home/matheus/.litellm_router_master_key}"
+SECRET_FILE="${LITELLM_ROUTER_SECRET_FILE:-${HOME}/.litellm_router_master_key}"
 
 if [ ! -r "$SECRET_FILE" ]; then
   printf '[!] LiteLLM master key file not found: %s\n' "$SECRET_FILE" >&2

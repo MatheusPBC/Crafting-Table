@@ -48,11 +48,11 @@ export const processPayment = async (req, res) => {
     try {
         // A sintaxe do Stripe é esta (uso direto):
         // const charge = await stripe.charges.create({ amount, currency, source });
-        
+
         // 2. TODO: Implemente a chamada acima usando os dados validados.
-        
+
         // 3. TODO: Verifique o status de 'charge'. Se sucesso, salve no banco (pseudocódigo) e retorne 200.
-        
+
     } catch (error) {
         // 4. TODO: Trate erros de cartão recusado vs erros de servidor.
     }
@@ -171,7 +171,7 @@ export const handler = async (event) => {
         // Ex: const mutation = `mutation Publish($id: ID!) { ... }`;
 
         // TODO: Execute o comando enviando 'orderId' como variável.
-        
+
         console.log("Evento publicado com sucesso");
     } catch (error) {
         // TODO: Decida se deve falhar a Lambda ou enviar para uma DLQ (Dead Letter Queue).

@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -x \"${HOME}/.config/node-terminal/agent-hooks/codex.sh\" ]; then /bin/sh \"${HOME}/.config/node-terminal/agent-hooks/codex.sh\"; fi"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -x \"${HOME}/.config/node-terminal/agent-hooks/codex.sh\" ]; then /bin/sh \"${HOME}/.config/node-terminal/agent-hooks/codex.sh\"; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

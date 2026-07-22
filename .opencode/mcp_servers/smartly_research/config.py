@@ -6,13 +6,12 @@ from functools import lru_cache
 from pathlib import Path
 
 
-DEFAULT_WORKSPACE_ROOT = Path(
-    "/home/matheus/Documentos/vscode/baseDev/smartly.backend_smartly-dev"
-)
+DEFAULT_WORKSPACE_ROOT = Path.cwd()
 DEFAULT_REPO_SCOPE = "smartly.backend_smartly-dev"
 DEFAULT_MODEL = "openai/gpt-4o-mini"
-DEFAULT_COCOINDEX_SITE_PACKAGES = Path(
-    "/home/matheus/.local/share/uv/tools/cocoindex-code/lib/python3.11/site-packages"
+DEFAULT_COCOINDEX_SITE_PACKAGES = (
+    Path.home()
+    / ".local/share/uv/tools/cocoindex-code/lib/python3.11/site-packages"
 )
 DEFAULT_ALLOWED_EXTENSIONS = (
     ".py",

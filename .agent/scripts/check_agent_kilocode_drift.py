@@ -36,7 +36,7 @@ MIRROR_PATHS: List[MirrorPath] = [
         missing_severity="critical",
     ),
     MirrorPath(
-        "rules/GEMINI.md",
+        "rules/AGENTS.md",
         diff_severity="critical",
         missing_severity="optional",
     ),

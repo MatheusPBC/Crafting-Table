@@ -76,7 +76,11 @@ def export_stack(repo_root: Path, manifest_path: Path, output_dir: Path) -> Path
         "sourceRepoRoot": str(repo_root),
         "manifestPath": str(manifest_path),
         "packagePath": str(package_root),
-        "includesCredentialsByDefault": True,
+        "includesCredentialsByDefault": bool(
+            manifest.get("credentialsPolicy", {}).get(
+                "exportIncludesCredentialsByDefault", False
+            )
+        ),
         "items": items,
     }
 

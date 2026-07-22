@@ -6,6 +6,18 @@ Credenciais reais devem ficar em variáveis de ambiente ou arquivos locais ignor
 
 ## 1. Onde Configurar
 
+### Codex
+
+Use `.codex/config.example.toml` como referência sanitizada. Registre servidores com `codex mcp add` e confirme com `codex mcp list`. O Codex global não deve receber tokens literais no repositório; use variáveis de ambiente, login OAuth ou arquivos locais ignorados.
+
+Para a ponte Neovim:
+
+```bash
+codex mcp add neovim-control --env NVIM_MCP_SOCKET=/tmp/codex-nvim.sock -- env -u PYTHONHOME -u PYTHONPATH -u LD_LIBRARY_PATH uv run /caminho/Crafting-Table/.mcp_servers/nvim_mcp_server.py
+```
+
+Inicie a instância alvo com `nvim --listen /tmp/codex-nvim.sock`. O MCP oferece contexto, seleção visual, buffers, navegação, edição, diagnósticos, quickfix e diff Git sob demanda.
+
 ### OpenCode
 
 Use o `opencode.json` da raiz como ponto de partida. Ele referencia scripts em `.opencode/mcp_servers/` e usa placeholders no formato `{env:NOME_DA_VARIAVEL}`.
@@ -114,7 +126,7 @@ Alternativa recomendada neste harness: usar `.opencode/mcp_servers/mysql_mcp_ser
 ```text
 -y
 @mauricio.wolff/mcp-obsidian@latest
-"/home/matheus/Documentos/Obsidian Vault"
+"${OBSIDIAN_VAULT_PATH}"
 ```
 
 ---
@@ -151,7 +163,7 @@ Se sua ferramenta aceitar editar o JSON direto (arquivo `config.json` ou similar
     },
     "obsidian": {
       "command": "npx",
-      "args": ["-y", "@mauricio.wolff/mcp-obsidian@latest", "/home/matheus/Documentos/Obsidian Vault"]
+      "args": ["-y", "@mauricio.wolff/mcp-obsidian@latest", "${OBSIDIAN_VAULT_PATH}"]
     }
   }
 }
